@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.YashkumarNavadiya/imagemagick-mcp",
+  "title": "ImageMagick MCP",
+  "description": "Token-efficient MCP server for ImageMagick image editing, thumbnails, GIFs, and batch compositing.",
+  "repository": {
+    "url": "https://github.com/YashkumarNavadiya/imagemagick-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "imagemagick-studio-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
