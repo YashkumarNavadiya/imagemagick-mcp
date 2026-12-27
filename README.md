@@ -23,7 +23,7 @@ A token-efficient, zero-dependency **Model Context Protocol (MCP)** server for *
   "mcpServers": {
     "imagemagick": {
       "command": "uvx",
-      "args": ["imagemagick-studio-mcp"]
+      "args": ["imagemagick-mcp"]
     }
   }
 }
@@ -31,7 +31,7 @@ A token-efficient, zero-dependency **Model Context Protocol (MCP)** server for *
 
 ### Option 2: Install with `pip`
 ```bash
-pip install imagemagick-studio-mcp
+pip install imagemagick-mcp
 ```
 
 ## Environment Variables

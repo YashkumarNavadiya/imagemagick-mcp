@@ -3,7 +3,7 @@ requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "imagemagick-studio-mcp"
+name = "imagemagick-mcp"
 version = "0.1.0"
 description = "Token-efficient Model Context Protocol (MCP) server for ImageMagick image processing, thumbnails, GIFs, and batch compositing"
 readme = "README.md"
