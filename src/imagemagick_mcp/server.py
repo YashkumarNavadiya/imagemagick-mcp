@@ -12,63 +12,139 @@ from typing import Any
 logger = logging.getLogger("imagemagick_mcp")
 
 
-def _tool(name: str, description: str, properties: dict[str, Any], required: list[str] | None = None) -> dict[str, Any]:
-    schema: dict[str, Any] = {"type": "object", "properties": properties}
-    if required:
-        schema["required"] = required
-    return {"name": name, "description": description, "inputSchema": schema}
-
-
 TOOLS: list[dict[str, Any]] = [
-    _tool("imagemagick_status", "Check ImageMagick (magick/convert/identify) availability and version", {}),
-    _tool(
-        "imagemagick_inspect",
-        "Inspect images: identify, compare, create_solid",
-        {
-            "action": {"type": "string", "enum": ["identify", "compare", "create_solid"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "imagemagick_transform",
-        "Transform images: resize, crop, rotate, flip, strip_metadata, convert, thumbnail",
-        {
-            "action": {
-                "type": "string",
-                "enum": ["resize", "crop", "rotate", "flip", "strip_metadata", "convert", "thumbnail"],
+    {
+        "name": "imagemagick_status",
+        "description": "Check ImageMagick (magick/convert/identify) availability and version",
+        "inputSchema": {
+            "type": "object",
+            "properties": {}
+        }
+    },
+    {
+        "name": "imagemagick_inspect",
+        "description": "Inspect images: identify, compare, create_solid",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "identify",
+                        "compare",
+                        "create_solid"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
             },
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "imagemagick_compose",
-        "Composite & build: watermark, montage, gif, annotate, border",
-        {
-            "action": {"type": "string", "enum": ["watermark", "montage", "gif", "annotate", "border"]},
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "imagemagick_effect",
-        "Image filters: blur, sharpen, grayscale, brightness_contrast, sepia, negate, auto_level",
-        {
-            "action": {
-                "type": "string",
-                "enum": ["blur", "sharpen", "grayscale", "brightness_contrast", "sepia", "negate", "auto_level"],
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "imagemagick_transform",
+        "description": "Transform images: resize, crop, rotate, flip, strip_metadata, convert, thumbnail",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "resize",
+                        "crop",
+                        "rotate",
+                        "flip",
+                        "strip_metadata",
+                        "convert",
+                        "thumbnail"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
             },
-            "params": {"type": "object", "default": {}},
-        },
-        ["action"],
-    ),
-    _tool(
-        "imagemagick_batch",
-        "Execute multiple imagemagick_inspect/transform/compose/effect steps in one MCP call",
-        {"steps": {"type": "array", "items": {"type": "object"}}},
-        ["steps"],
-    ),
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "imagemagick_compose",
+        "description": "Composite & build: watermark, montage, gif, annotate, border",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "watermark",
+                        "montage",
+                        "gif",
+                        "annotate",
+                        "border"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "imagemagick_effect",
+        "description": "Image filters: blur, sharpen, grayscale, brightness_contrast, sepia, negate, auto_level",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": [
+                        "blur",
+                        "sharpen",
+                        "grayscale",
+                        "brightness_contrast",
+                        "sepia",
+                        "negate",
+                        "auto_level"
+                    ]
+                },
+                "params": {
+                    "type": "object",
+                    "default": {}
+                }
+            },
+            "required": [
+                "action"
+            ]
+        }
+    },
+    {
+        "name": "imagemagick_batch",
+        "description": "Execute multiple imagemagick_inspect/transform/compose/effect steps in one MCP call",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "required": [
+                "steps"
+            ]
+        }
+    }
 ]
 
 PROMPTS: list[dict[str, Any]] = [
