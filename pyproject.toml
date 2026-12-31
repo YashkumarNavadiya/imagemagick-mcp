@@ -24,5 +24,10 @@ dependencies = []
 imagemagick-studio-mcp = "imagemagick_mcp.server:main"
 imagemagick-mcp = "imagemagick_mcp.server:main"
 
+[project.urls]
+Homepage = "https://mcprush.com/yashkumarnavadiya/imagemagick-mcp"
+Repository = "https://github.com/YashkumarNavadiya/imagemagick-mcp"
+Issues = "https://github.com/YashkumarNavadiya/imagemagick-mcp/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
