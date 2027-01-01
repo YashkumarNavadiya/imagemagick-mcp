@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import logging
 import os
@@ -8,6 +9,8 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+from imagemagick_mcp.http_transport import serve_http
 
 logger = logging.getLogger("imagemagick_mcp")
 
@@ -442,6 +445,14 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(add_help=True)
+    parser.add_argument("--http", action="store_true", help="Run Streamable HTTP transport instead of stdio")
+    parser.add_argument("--host", default=os.environ.get("MCP_HTTP_HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("MCP_HTTP_PORT", "8000")))
+    args, _ = parser.parse_known_args()
+    if args.http or os.environ.get("MCP_TRANSPORT", "").strip().lower() == "http":
+        serve_http(server_name="imagemagick-mcp", tools_count=len(TOOLS), rpc_handler=handle_rpc_request, host=args.host, port=args.port)
+        return
     level_name = os.environ.get("LOG_LEVEL", "WARNING").upper()
     if "--log-level" in sys.argv:
         idx = sys.argv.index("--log-level")
